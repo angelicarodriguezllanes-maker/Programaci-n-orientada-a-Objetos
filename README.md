@@ -38,6 +38,47 @@ El diseño del proyecto está fundamentado estrictamente en los cinco principios
 
 ---
 
+## ⚙️ Compilación y ejecución
+
+### Requisitos
+
+* **JDK 11 o superior** (el código utiliza `Path.of`, incorporado en Java 11).
+* **Sin dependencias externas:** solo se emplea la biblioteca estándar de Java.
+
+### Pasos
+
+Desde la **raíz del repositorio**, compila todas las clases y ejecuta la clase `Main`:
+
+**Linux / macOS / Git Bash**
+
+```bash
+javac Patrones/*.java
+java -cp Patrones Main
+```
+
+**Windows (PowerShell o CMD)**
+
+```powershell
+javac Patrones\*.java
+java -cp Patrones Main
+```
+
+> Las clases no declaran `package`, por eso se usa `-cp Patrones` para indicarle a la JVM dónde encontrar los archivos `.class` compilados. Si solo quieres probar el programa sin recompilar, el repositorio ya incluye los `.class`, así que basta con `java -cp Patrones Main`.
+
+### Archivo CSV de prueba
+
+No necesitas crear ningún archivo manualmente: `Main` genera automáticamente `ventas_ejemplo.csv` en el directorio actual, lo procesa y lo elimina al finalizar. Por eso conviene ejecutar el comando desde la raíz del repositorio.
+
+### Salida esperada
+
+La consola muestra tres tablas en este orden:
+
+1. `=== 1. TABLA ORIGINAL ===` — 4 filas × 4 columnas.
+2. `=== 2. TABLA TRAS MODIFICAR FILAS Y COLUMNAS ===` — 4 filas × 4 columnas.
+3. `=== 3. TABLA FINAL TRAS PROCESAMIENTO EXTENSIBLE ===` — 3 filas × 5 columnas.
+
+---
+
 ## 🧪 Validación y Flujo de Ejecución (`Main`)
 
 El funcionamiento de la librería se valida mediante un caso de prueba dividido en tres etapas:
